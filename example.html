@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClockTally embed example — Free Time Card Calculator</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        max-width: 820px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+        color: #1f2933;
+      }
+      a {
+        color: #0f766e;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Time Card Calculator</h1>
+    <p>
+      A free, no-signup time card calculator embedded from
+      <a href="https://clocktally.com">ClockTally</a>. Add up weekly or bi-weekly hours with
+      breaks, overtime, and rounding — everything runs in your browser.
+    </p>
+
+    <!-- 1. The embed -->
+    <iframe
+      src="https://clocktally.com/embed/time-card-calculator/"
+      title="Free Time Card Calculator by ClockTally"
+      width="100%"
+      height="900"
+      loading="lazy"
+      style="border: 1px solid #d9e1e8; border-radius: 8px; max-width: 760px; width: 100%"
+    ></iframe>
+
+    <!-- 2. Optional auto-resize -->
+    <script>
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'clocktally:embed-height') {
+          var f = document.querySelector('iframe[src*="clocktally.com/embed"]');
+          if (f) f.style.height = e.data.height + 'px';
+        }
+      });
+    </script>
+  </body>
+</html>
